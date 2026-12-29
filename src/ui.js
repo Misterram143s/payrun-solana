@@ -1,7 +1,7 @@
 // Browser entry. The same lib.js and run.js the CLI uses, bundled for the page,
 // so the preview you see in the browser is the plan the CLI would send.
 import { parsePayoutList, splitEven, formatLamports, totalLamports, PayoutError } from "./lib.js?v=2";
-import { planRun, measure, preview, sendRun, keypairFromSecret, DEVNET } from "./run.js?v=4";
+import { planRun, measure, preview, sendRun, keypairFromSecret, DEVNET } from "./run.js?v=5";
 import { PublicKey } from "@solana/web3.js";
 
 const $ = (id) => document.getElementById(id);
