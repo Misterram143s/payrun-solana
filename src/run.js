@@ -19,14 +19,19 @@ export function connection(url = DEVNET) {
   return new Connection(url, "confirmed");
 }
 
+function asKey(value) {
+  return typeof value === "string" ? new PublicKey(value) : value;
+}
+
 function buildTransaction(payer, recipients, blockhash = PLACEHOLDER_BLOCKHASH) {
+  const payerKey = asKey(payer);
   const tx = new Transaction();
-  tx.feePayer = payer;
+  tx.feePayer = payerKey;
   tx.recentBlockhash = blockhash;
   for (const r of recipients) {
     tx.add(
       SystemProgram.transfer({
-        fromPubkey: payer,
+        fromPubkey: payerKey,
         toPubkey: new PublicKey(r.address),
         lamports: Number(r.lamports),
       })
