@@ -32,7 +32,7 @@ function renderPlan(plan, balanceLamports) {
   show(`
     <h2>Plan</h2>
     <p>${plan.merged.length} recipients after merging duplicates · total <b>${formatLamports(plan.total)} SOL</b></p>
-    <p><b>${plan.chunks.length}</b> transaction${plan.chunks.length === 1 ? "" : "s"} — a Solana transaction is capped at 1232 bytes, so this list cannot go in one.</p>
+    <p><b>${plan.chunks.length}</b> transaction${plan.chunks.length === 1 ? "" : "s"} — ${plan.chunks.length === 1 ? "the whole list fits inside the 1232-byte limit." : "a Solana transaction is capped at 1232 bytes, so this list cannot go in one."}</p>
     <table><thead><tr><th>tx</th><th>recipients</th><th>amount</th></tr></thead><tbody>${rows}</tbody></table>
     <p>Fees: ${formatLamports(plan.cost.fees)} SOL · rent reserve kept: 0.00089088 SOL</p>
     ${balanceLine}
