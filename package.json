@@ -1,0 +1,18 @@
+{
+  "name": "payrun-solana",
+  "version": "0.1.0",
+  "description": "Pay a whole team on Solana: one run, as few transactions as the size limit allows, one receipt.",
+  "type": "module",
+  "main": "src/lib.js",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "start": "node server.js"
+  },
+  "license": "MIT",
+  "dependencies": {
+    "@solana/web3.js": "^1.98.4"
+  },
+  "devDependencies": {
+    "esbuild": "^0.28.2"
+  }
+}
