@@ -67,8 +67,9 @@ export function planRun({ payer, recipients, maxBytes = MAX_TX_BYTES }) {
 // Balance-aware preview. Reads the chain, sends nothing.
 export async function preview({ payer, recipients, rpcUrl = DEVNET }) {
   const conn = connection(rpcUrl);
-  const plan = planRun({ payer: payer.publicKey, recipients });
-  const balance = BigInt(await conn.getBalance(payer.publicKey));
+  const payerKey = typeof payer === "string" ? new PublicKey(payer) : payer.publicKey ?? payer;
+  const plan = planRun({ payer: payerKey, recipients });
+  const balance = BigInt(await conn.getBalance(payerKey));
   const cost = runCost({
     balanceLamports: balance,
     payoutsLamports: plan.total,
