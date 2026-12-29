@@ -1,7 +1,8 @@
 // Browser entry. The same lib.js and run.js the CLI uses, bundled for the page,
 // so the preview you see in the browser is the plan the CLI would send.
 import { parsePayoutList, splitEven, formatLamports, totalLamports, PayoutError } from "./lib.js?v=2";
-import { planRun, measure, preview, sendRun, keypairFromSecret, DEVNET } from "./run.js?v=2";
+import { planRun, measure, preview, sendRun, keypairFromSecret, DEVNET } from "./run.js?v=4";
+import { PublicKey } from "@solana/web3.js";
 
 const $ = (id) => document.getElementById(id);
 const listEl = $("list");
@@ -62,7 +63,7 @@ async function doChainPreview() {
   status.textContent = "reading devnet…";
   try {
     const recipients = currentRecipients();
-    const plan = await preview({ payer, recipients, rpcUrl: DEVNET });
+    const plan = await preview({ payer: new PublicKey(payer), recipients, rpcUrl: DEVNET });
     renderPlan(plan, plan.balance);
     status.textContent = "";
   } catch (e) {
