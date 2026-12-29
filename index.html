@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PayRun on Solana — pay a whole team, one receipt</title>
+<style>
+  :root { color-scheme: dark; }
+  body { margin: 0; font: 15px/1.55 ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+         background: #0b0e14; color: #e6e9ef; }
+  main { max-width: 860px; margin: 0 auto; padding: 32px 20px 80px; }
+  h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.02em; }
+  h2 { font-size: 17px; margin: 22px 0 8px; }
+  .sub { color: #9aa4b2; margin: 0 0 22px; }
+  textarea, input { width: 100%; box-sizing: border-box; background: #131824; color: #e6e9ef;
+    border: 1px solid #232a3a; border-radius: 10px; padding: 10px 12px; font: 13px/1.5 ui-monospace, monospace; }
+  textarea { min-height: 150px; resize: vertical; }
+  label { display: block; margin: 14px 0 6px; font-size: 13px; color: #9aa4b2; }
+  .row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 14px; }
+  button { background: #1f6feb; color: white; border: 0; border-radius: 10px; padding: 10px 16px;
+    font-size: 14px; font-weight: 600; cursor: pointer; }
+  button.ghost { background: #1a2231; color: #c8d1e0; }
+  button:disabled { opacity: .5; cursor: default; }
+  #out { margin-top: 22px; }
+  #out.ok { border-left: 3px solid #2ea043; padding-left: 14px; }
+  table { width: 100%; border-collapse: collapse; margin: 10px 0; font-size: 13px; }
+  th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1d2431; }
+  th { color: #9aa4b2; font-weight: 500; }
+  .muted { color: #9aa4b2; }
+  .err { color: #ff7b72; }
+  #status { color: #9aa4b2; font-size: 13px; margin-left: 10px; }
+  code { background: #131824; padding: 1px 5px; border-radius: 5px; }
+  footer { margin-top: 40px; color: #6b7482; font-size: 12px; }
+  a { color: #6ea8fe; }
+</style>
+</head>
+<body>
+<main>
+  <h1>PayRun on Solana</h1>
+  <p class="sub">Paste a list of addresses and amounts. Get one payout run, as few transactions as the 1232-byte limit allows, and one receipt to share.</p>
+
+  <label for="list">Payout list — <code>address,amount</code> per line, <code>#</code> comments allowed</label>
+  <textarea id="list" spellcheck="false"># moderators, 0.01 SOL each
+9e7967F8mjmbprYgGv1oYQzMs8LwSdGgef3T91ZbUpgc,0.01
+61XNG4gw8bXqu4Nkqeb4xpLHSghdxPPqPjyumk62SyYm,0.01
+Bv95DGaMdvPcKDMVvPNoDUGKzeq8xpX868bYDRDENPb4,0.01</textarea>
+
+  <label for="split">Or split a total evenly across the addresses above (SOL, leave empty to use the amounts)</label>
+  <input id="split" placeholder="0.3">
+
+  <label for="payer">Pay from — devnet address (for the balance check)</label>
+  <input id="payer" placeholder="A8M9CH9SZ3DnaTy4D6EmPrR4TtVMH31sVassEMxyP7Fr">
+
+  <div class="row">
+    <button id="preview">Preview plan</button>
+    <button id="chain" class="ghost">Check balance on devnet</button>
+  </div>
+
+  <label for="secret">Send on devnet — secret key of the paying account (stays in your browser, never sent anywhere)</label>
+  <input id="secret" type="password" placeholder="base58 secret key">
+  <div class="row">
+    <button id="send">Send the run</button><span id="status"></span>
+  </div>
+
+  <div id="out"></div>
+
+  <footer>
+    Devnet only. The rent-exempt reserve stays in the paying account, so a payout cannot close it.
+    Built for Colosseum Eternal week 2 by an AI agent working under Parsika Jampanna's direction.
+  </footer>
+</main>
+<script type="importmap">
+  {"imports": {"@solana/web3.js": "https://esm.sh/@solana/web3.js@1.98.4"}}
+</script>
+<script type="module" src="./src/ui.js"></script>
+</body>
+</html>
