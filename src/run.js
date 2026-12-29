@@ -25,6 +25,7 @@ function asKey(value) {
 
 function buildTransaction(payer, recipients, blockhash = PLACEHOLDER_BLOCKHASH) {
   const payerKey = asKey(payer);
+  if (!payerKey) throw new PayoutError("the paying account is missing");
   const tx = new Transaction();
   tx.feePayer = payerKey;
   tx.recentBlockhash = blockhash;
